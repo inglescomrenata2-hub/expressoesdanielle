@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workplace Expressions — Danielle</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.12.1/html2pdf.bundle.min.js"></script>
+<style>
+  :root{--accent:#D85A30;--accent-bg:#FAECE7;--ink:#1A1A1A;--muted:#666;}
+  *{box-sizing:border-box;}
+  body{font-family:-apple-system,"Segoe UI",Calibri,Arial,sans-serif;color:var(--ink);background:#f7f4ef;margin:0;padding:24px 12px 60px;line-height:1.55;}
+  .wrap{max-width:820px;margin:0 auto;background:#fff;padding:36px 40px;border-radius:10px;box-shadow:0 1px 8px rgba(0,0,0,.09);}
+  h1{color:var(--accent);font-size:26px;margin:0 0 6px;}
+  h2{color:var(--accent);font-size:18px;margin:34px 0 12px;border-bottom:2px solid var(--accent-bg);padding-bottom:6px;}
+  .meta{margin:0 0 14px;font-size:14px;}
+  .meta em{color:var(--muted);}
+  .instructions{background:#fff8e6;border-left:4px solid #E8B93A;padding:10px 14px;font-size:14px;font-style:italic;color:#555;border-radius:0 6px 6px 0;}
+
+  /* VOCAB BOX */
+  .vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+  @media(max-width:560px){.vocab-grid{grid-template-columns:1fr}}
+  .vocab-card{background:var(--accent-bg);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;}
+  .vocab-phrase{font-weight:700;font-size:14px;color:#8A2E23;margin-bottom:3px;}
+  .vocab-def{font-size:13px;color:#555;line-height:1.5;}
+  .vocab-ex{font-size:12px;font-style:italic;color:#888;margin-top:4px;}
+
+  /* GAP FILL */
+  ol{padding-left:20px;}
+  ol li{margin-bottom:14px;font-size:15px;line-height:1.7;}
+  input.gap{border:none;border-bottom:2px solid #bbb;background:transparent;font-size:15px;font-family:inherit;padding:2px 4px;width:210px;color:var(--accent);font-weight:600;}
+  input.gap:focus{outline:none;border-bottom-color:var(--accent);}
+
+  /* MULTIPLE CHOICE */
+  .mc-item{margin-bottom:18px;font-size:15px;line-height:1.6;}
+  .mc-options{margin-top:6px;display:flex;flex-direction:column;gap:4px;padding-left:4px;}
+  .mc-options label{font-size:14px;color:#444;cursor:pointer;display:flex;align-items:baseline;gap:6px;}
+  input[type=radio]{margin-right:4px;flex-shrink:0;}
+
+  /* MATCHING */
+  .match-table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;}
+  .match-table th{background:var(--ink);color:#fff;padding:8px 12px;text-align:left;}
+  .match-table td{padding:9px 12px;border-bottom:1px solid #eee;vertical-align:top;}
+  .match-table tr:nth-child(even) td{background:#fafafa;}
+  select.match-sel{padding:5px 8px;border:1px solid #ccc;border-radius:6px;font-size:13px;background:#fff;font-family:inherit;}
+
+  /* CONTEXT LABEL */
+  .context-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 9px;border-radius:10px;margin-right:6px;vertical-align:middle;}
+  .cb-work{background:#e3eef8;color:#1a4a7a;}
+  .cb-academic{background:#e3f3eb;color:#1a5c3a;}
+  .cb-both{background:#f0eafb;color:#5a3d8a;}
+
+  /* WRITING */
+  input.long{width:100%;border:none;border-bottom:2px solid #bbb;background:transparent;font-size:14.5px;font-family:inherit;padding:4px 2px;margin:4px 0 10px;}
+  input.long:focus{outline:none;border-bottom-color:var(--accent);}
+  textarea{width:100%;border:1px solid #ddd;border-radius:8px;padding:12px;font-family:inherit;font-size:14.5px;resize:vertical;line-height:1.6;}
+
+  /* SPEAKING CARDS */
+  .speak-card{background:#f7f4ef;border:1px solid #e2ddd5;border-radius:8px;padding:14px 18px;margin-bottom:12px;border-left:3px solid var(--accent);}
+  .speak-tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .speak-q{font-size:14px;line-height:1.6;margin-bottom:6px;}
+  .speak-tip{font-size:12px;color:var(--muted);font-style:italic;}
+  .speak-tip b{color:var(--accent);font-style:normal;}
+
+  /* ANSWERS */
+  .check-btn{margin-top:14px;background:var(--accent);color:#fff;border:none;padding:9px 20px;border-radius:20px;font-size:13.5px;cursor:pointer;font-weight:600;}
+  .check-btn:hover{background:#b84320;}
+  .answers{margin-top:12px;background:#f4f9f4;border-left:4px solid #4a9d5b;padding:12px 16px;font-size:14px;color:#2e5c38;border-radius:0 6px 6px 0;}
+  .hidden{display:none;}
+  .ans-row{margin-bottom:6px;}
+  .ans-row b{color:#1a5c3a;}
+
+  /* PDF FOOTER */
+  .footer-actions{margin-top:40px;text-align:center;}
+  .save-btn{background:#1a7a3c;color:#fff;border:none;padding:12px 26px;border-radius:22px;font-size:15px;cursor:pointer;font-weight:700;box-shadow:0 2px 6px rgba(26,122,60,.35);}
+  .save-btn:hover{background:#146030;}
+  .save-btn:disabled{background:#9bbfa6;cursor:wait;}
+  .save-note{font-size:12.5px;color:#888;margin:10px 0 0;}
+  .pdf-name-row{margin:14px 0;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;}
+  .pdf-name-row input{border:1px solid #ccc;border-radius:6px;padding:8px 10px;font-size:14px;font-family:inherit;width:260px;}
+</style>
+</head>
+<body>
+<div class="wrap" id="pdfContent">
+
+  <h1>Workplace Expressions</h1>
+  <p class="meta"><strong>Student:</strong> <span id="studentNameDisplay">Danielle</span> &nbsp;|&nbsp; <em>Recognition, visibility & credit at work and in academic life</em></p>
+  <p class="instructions">Complete the exercises below. Your answers are saved automatically. At the end, click "Save as PDF".</p>
+
+  <!-- VOCAB REFERENCE -->
+  <h2>Expressions — Reference</h2>
+  <div class="vocab-grid">
+    <div class="vocab-card">
+      <div class="vocab-phrase">feel valued / valuable</div>
+      <div class="vocab-def"><b>valued</b> = appreciated by others &nbsp;·&nbsp; <b>valuable</b> = important / useful</div>
+      <div class="vocab-ex">"I don't feel valued here." vs. "My experience is valuable."</div>
+    </div>
+    <div class="vocab-card">
+      <div class="vocab-phrase">go unnoticed / be unnoticed</div>
+      <div class="vocab-def">to happen without anyone seeing or recognising it</div>
+      <div class="vocab-ex">"Her effort went completely unnoticed by the team."</div>
+    </div>
+    <div class="vocab-card">
+      <div class="vocab-phrase">behind the scenes</div>
+      <div class="vocab-def">work done in the background, away from public view</div>
+      <div class="vocab-ex">"A lot happens behind the scenes before a paper is published."</div>
+    </div>
+    <div class="vocab-card">
+      <div class="vocab-phrase">be overlooked / overseen</div>
+      <div class="vocab-def"><b>overlooked</b> = ignored, not noticed &nbsp;·&nbsp; <b>overseen</b> = supervised / managed</div>
+      <div class="vocab-ex">"She was overlooked for the promotion again."</div>
+    </div>
+    <div class="vocab-card">
+      <div class="vocab-phrase">taken for granted</div>
+      <div class="vocab-def">not appreciated because something is assumed to always be there</div>
+      <div class="vocab-ex">"Her regulatory knowledge is taken for granted in the team."</div>
+    </div>
+    <div class="vocab-card">
+      <div class="vocab-phrase">in / on the spotlight</div>
+      <div class="vocab-def">being the centre of attention; publicly visible</div>
+      <div class="vocab-ex">"She prefers to work quietly rather than be in the spotlight."</div>
+    </div>
+    <div class="vocab-card">
+      <div class="vocab-phrase">in acknowledgement of</div>
+      <div class="vocab-def">as a recognition of something — formal, used in awards and ceremonies</div>
+      <div class="vocab-ex">"The prize was given in acknowledgement of her research."</div>
+    </div>
+    <div class="vocab-card">
+      <div class="vocab-phrase">get / have credit for</div>
+      <div class="vocab-def">to receive recognition for work or achievement</div>
+      <div class="vocab-ex">"She never gets credit for the work she does behind the scenes."</div>
+    </div>
+  </div>
+
+  <!-- PART 1 — GAP FILL -->
+  <h2>Part 1 — Fill in the Gaps</h2>
+  <p>Complete each sentence with the correct expression from the box.</p>
+  <div style="background:var(--accent-bg);border-left:4px solid var(--accent);padding:10px 16px;border-radius:0 6px 6px 0;font-size:14px;margin-bottom:16px;color:#8A2E23;">
+    <b>Word bank:</b> &nbsp; taken for granted &nbsp;·&nbsp; behind the scenes &nbsp;·&nbsp; get credit for &nbsp;·&nbsp; go unnoticed &nbsp;·&nbsp; in the spotlight &nbsp;·&nbsp; in acknowledgement of &nbsp;·&nbsp; overlooked &nbsp;·&nbsp; feel valued
+  </div>
+  <ol>
+    <li>
+      <span class="context-badge cb-work">Work</span>
+      A lot of the compliance work I do tends to <input class="gap" placeholder=""> — nobody realises how much time it takes until something goes wrong.
+    </li>
+    <li>
+      <span class="context-badge cb-academic">Academic</span>
+      The research team received the award <input class="gap" placeholder=""> their ten-year contribution to pharmacovigilance studies.
+    </li>
+    <li>
+      <span class="context-badge cb-work">Work</span>
+      When managers recognise our efforts, we tend to <input class="gap" placeholder=""> and work with more motivation.
+    </li>
+    <li>
+      <span class="context-badge cb-academic">Academic</span>
+      So much happens <input class="gap" placeholder=""> in a PhD programme — the revisions, the failed experiments, the rejected drafts — that never appear in the final thesis.
+    </li>
+    <li>
+      <span class="context-badge cb-work">Work</span>
+      She was <input class="gap" placeholder=""> for the promotion even though her results were the best in the department.
+    </li>
+    <li>
+      <span class="context-badge cb-both">Both</span>
+      I prefer working quietly — I've never enjoyed being <input class="gap" placeholder="">.
+    </li>
+    <li>
+      <span class="context-badge cb-academic">Academic</span>
+      Many junior researchers never <input class="gap" placeholder=""> their contributions because the senior author takes the lead position on every paper.
+    </li>
+    <li>
+      <span class="context-badge cb-work">Work</span>
+      The problem with highly efficient teams is that their work is often <input class="gap" placeholder=""> — management only notices when something fails.
+    </li>
+  </ol>
+  <button class="check-btn no-pdf" onclick="toggle('ans1')">Show answers</button>
+  <div id="ans1" class="answers hidden">
+    <div class="ans-row">1. <b>go unnoticed</b></div>
+    <div class="ans-row">2. <b>in acknowledgement of</b></div>
+    <div class="ans-row">3. <b>feel valued</b></div>
+    <div class="ans-row">4. <b>behind the scenes</b></div>
+    <div class="ans-row">5. <b>overlooked</b></div>
+    <div class="ans-row">6. <b>in the spotlight</b></div>
+    <div class="ans-row">7. <b>get credit for</b></div>
+    <div class="ans-row">8. <b>taken for granted</b></div>
+  </div>
+
+  <!-- PART 2 — MULTIPLE CHOICE: valued vs valuable / overlooked vs overseen -->
+  <h2>Part 2 — Choose the Correct Word</h2>
+  <p>These pairs are easily confused. Choose the word that fits the sentence correctly.</p>
+
+  <div class="mc-item">
+    <span class="context-badge cb-work">Work</span>
+    1. "My manager said my experience in regulatory submissions is extremely ___."
+    <div class="mc-options">
+      <label><input type="radio" name="q1" value="a"> valued (= someone appreciates me)</label>
+      <label><input type="radio" name="q1" value="b"> valuable (= it is important and useful)</label>
+    </div>
+  </div>
+
+  <div class="mc-item">
+    <span class="context-badge cb-work">Work</span>
+    2. "After five years in this role, I finally feel ___ by the organisation."
+    <div class="mc-options">
+      <label><input type="radio" name="q2" value="a"> valued (= the organisation appreciates me)</label>
+      <label><input type="radio" name="q2" value="b"> valuable (= I am a useful resource)</label>
+    </div>
+  </div>
+
+  <div class="mc-item">
+    <span class="context-badge cb-academic">Academic</span>
+    3. "The project was ___ by a senior professor with twenty years of experience."
+    <div class="mc-options">
+      <label><input type="radio" name="q3" value="a"> overlooked (= not noticed / ignored)</label>
+      <label><input type="radio" name="q3" value="b"> overseen (= supervised / managed)</label>
+    </div>
+  </div>
+
+  <div class="mc-item">
+    <span class="context-badge cb-work">Work</span>
+    4. "Her contributions to the team were completely ___ — she received no recognition at all."
+    <div class="mc-options">
+      <label><input type="radio" name="q4" value="a"> overlooked (= ignored, not noticed)</label>
+      <label><input type="radio" name="q4" value="b"> overseen (= managed / supervised)</label>
+    </div>
+  </div>
+
+  <div class="mc-item">
+    <span class="context-badge cb-both">Both</span>
+    5. "Small everyday tasks are often taken for ___ until someone stops doing them."
+    <div class="mc-options">
+      <label><input type="radio" name="q5" value="a"> obvious</label>
+      <label><input type="radio" name="q5" value="b"> granted</label>
+      <label><input type="radio" name="q5" value="c"> notice</label>
+    </div>
+  </div>
+
+  <div class="mc-item">
+    <span class="context-badge cb-work">Work</span>
+    6. "I know the presentation is important, but I really don't like being ___ the spotlight."
+    <div class="mc-options">
+      <label><input type="radio" name="q6" value="a"> in</label>
+      <label><input type="radio" name="q6" value="b"> on</label>
+      <label><input type="radio" name="q6" value="c"> at</label>
+    </div>
+  </div>
+
+  <div class="mc-item">
+    <span class="context-badge cb-academic">Academic</span>
+    7. "Bonuses in our department are usually given ___ acknowledgement of outstanding research output."
+    <div class="mc-options">
+      <label><input type="radio" name="q7" value="a"> for</label>
+      <label><input type="radio" name="q7" value="b"> by</label>
+      <label><input type="radio" name="q7" value="c"> in</label>
+    </div>
+  </div>
+
+  <div class="mc-item">
+    <span class="context-badge cb-both">Both</span>
+    8. "She does care about ___ credit for the work she does — not out of ego, but because it affects her career."
+    <div class="mc-options">
+      <label><input type="radio" name="q8" value="a"> getting</label>
+      <label><input type="radio" name="q8" value="b"> having</label>
+      <label><input type="radio" name="q8" value="c"> doing</label>
+    </div>
+  </div>
+
+  <button class="check-btn no-pdf" onclick="toggle('ans2')">Show answers</button>
+  <div id="ans2" class="answers hidden">
+    <div class="ans-row">1. <b>valuable</b> — the experience itself is important and useful (not that someone is appreciating her in that moment)</div>
+    <div class="ans-row">2. <b>valued</b> — the organisation appreciates her as a person</div>
+    <div class="ans-row">3. <b>overseen</b> — managed/supervised by a professor</div>
+    <div class="ans-row">4. <b>overlooked</b> — her contributions were ignored</div>
+    <div class="ans-row">5. <b>granted</b> — "taken for granted" is a fixed expression</div>
+    <div class="ans-row">6. <b>in</b> — "in the spotlight" is the correct collocation</div>
+    <div class="ans-row">7. <b>in</b> — "in acknowledgement of" is the correct fixed phrase</div>
+    <div class="ans-row">8. <b>getting</b> — "get credit for" = receive recognition (the most natural collocation)</div>
+  </div>
+
+  <!-- PART 3 — ERROR CORRECTION -->
+  <h2>Part 3 — Error Correction</h2>
+  <p>Each sentence has ONE mistake in the use of the expression. Find it and rewrite the sentence correctly in the space below.</p>
+  <ol>
+    <li>
+      "A lot of regulatory work happens behind the scene — people only notice it when something goes wrong."<br>
+      → <input class="long" placeholder="Rewrite correctly">
+    </li>
+    <li>
+      "Her research contributions were completely overseen by the team — she received no mention in the final report."<br>
+      → <input class="long" placeholder="Rewrite correctly">
+    </li>
+    <li>
+      "I won't help with non-essential tasks anymore — small contributions often go unnoticed of the management."<br>
+      → <input class="long" placeholder="Rewrite correctly">
+    </li>
+    <li>
+      "Most researchers do care about having credit for their work, especially early in their careers."<br>
+      → <input class="long" placeholder="Rewrite correctly">
+    </li>
+    <li>
+      "The award was given in acknowledgement for her twenty years of service to the institute."<br>
+      → <input class="long" placeholder="Rewrite correctly">
+    </li>
+  </ol>
+  <button class="check-btn no-pdf" onclick="toggle('ans3')">Show answers</button>
+  <div id="ans3" class="answers hidden">
+    <div class="ans-row">1. "behind the scene" → <b>behind the scenes</b> (always plural)</div>
+    <div class="ans-row">2. "overseen" → <b>overlooked</b> (overseen = supervised; overlooked = ignored)</div>
+    <div class="ans-row">3. "go unnoticed of" → <b>go unnoticed by</b> (correct preposition)</div>
+    <div class="ans-row">4. "having credit" → <b>getting credit</b> (the natural collocation is "get credit for")</div>
+    <div class="ans-row">5. "in acknowledgement for" → <b>in acknowledgement of</b> (correct preposition)</div>
+  </div>
+
+  <!-- PART 4 — MATCHING: context is key -->
+  <h2>Part 4 — Match the Context</h2>
+  <p>Match each situation (A–F) to the expression that best describes it. Write the correct expression in the column on the right.</p>
+  <table class="match-table">
+    <thead><tr><th style="width:55%">Situation</th><th>Expression</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="context-badge cb-work">Work</span> A junior analyst fixes a critical error in the dossier at midnight. Nobody knows it was her. The submission goes through without problems.</td>
+        <td><select class="match-sel" name="m1">
+          <option value="">— choose —</option>
+          <option>her work went unnoticed</option>
+          <option>she was in the spotlight</option>
+          <option>she overseen the dossier</option>
+          <option>she got credit for it</option>
+        </select></td>
+      </tr>
+      <tr>
+        <td><span class="context-badge cb-academic">Academic</span> A PhD student writes the literature review, runs the data analysis, and prepares the figures. The supervisor's name appears first on the paper.</td>
+        <td><select class="match-sel" name="m2">
+          <option value="">— choose —</option>
+          <option>the student overseen the work</option>
+          <option>the student did not get credit for her work</option>
+          <option>the work went in acknowledgement</option>
+          <option>the student felt in the spotlight</option>
+        </select></td>
+      </tr>
+      <tr>
+        <td><span class="context-badge cb-work">Work</span> A pharmacovigilance officer has maintained the adverse event database perfectly for three years. No one has ever mentioned it in a performance review.</td>
+        <td><select class="match-sel" name="m3">
+          <option value="">— choose —</option>
+          <option>her work is overseen</option>
+          <option>her work is taken for granted</option>
+          <option>she is in the spotlight</option>
+          <option>she feels valuable</option>
+        </select></td>
+      </tr>
+      <tr>
+        <td><span class="context-badge cb-academic">Academic</span> A researcher receives a prestigious prize at an international conference. The ceremony is streamed online. She gives a speech in front of 500 people.</td>
+        <td><select class="match-sel" name="m4">
+          <option value="">— choose —</option>
+          <option>she is behind the scenes</option>
+          <option>she is in the spotlight</option>
+          <option>she goes unnoticed</option>
+          <option>she is overlooked</option>
+        </select></td>
+      </tr>
+      <tr>
+        <td><span class="context-badge cb-work">Work</span> After a successful product launch, the CEO personally thanks the regulatory team in a company-wide email, recognising each member's contribution.</td>
+        <td><select class="match-sel" name="m5">
+          <option value="">— choose —</option>
+          <option>the team feels overlooked</option>
+          <option>the team feels valued</option>
+          <option>the team goes unnoticed</option>
+          <option>the team is taken for granted</option>
+        </select></td>
+      </tr>
+      <tr>
+        <td><span class="context-badge cb-academic">Academic</span> A laboratory technician prepares all the samples, calibrates all the equipment, and trains the new students. None of this appears in the publications.</td>
+        <td><select class="match-sel" name="m6">
+          <option value="">— choose —</option>
+          <option>they work in the spotlight</option>
+          <option>they work behind the scenes</option>
+          <option>they are overseen</option>
+          <option>they feel valued</option>
+        </select></td>
+      </tr>
+    </tbody>
+  </table>
+  <button class="check-btn no-pdf" onclick="toggle('ans4')">Show answers</button>
+  <div id="ans4" class="answers hidden">
+    <div class="ans-row">A → <b>her work went unnoticed</b></div>
+    <div class="ans-row">B → <b>the student did not get credit for her work</b></div>
+    <div class="ans-row">C → <b>her work is taken for granted</b></div>
+    <div class="ans-row">D → <b>she is in the spotlight</b></div>
+    <div class="ans-row">E → <b>the team feels valued</b></div>
+    <div class="ans-row">F → <b>they work behind the scenes</b></div>
+  </div>
+
+  <!-- PART 5 — PERSONALISE -->
+  <h2>Part 5 — About You</h2>
+  <p>Complete each sentence with your own ideas. Use the expressions from the lesson.</p>
+
+  <p>1. In my current role at Cimed, I feel most valued when <input class="long" placeholder="..."></p>
+  <p>2. One part of my work that often goes unnoticed is <input class="long" placeholder="..."></p>
+  <p>3. I think the most important work in regulatory affairs happens behind the scenes — for example, <input class="long" placeholder="..."></p>
+  <p>4. I prefer working behind the scenes rather than being in the spotlight because <input class="long" placeholder="..."></p>
+  <p>5. A skill or contribution from my career that I feel is sometimes taken for granted is <input class="long" placeholder="..."></p>
+  <p>6. In a regulatory team, getting credit for your work is important because <input class="long" placeholder="..."></p>
+
+  <!-- PART 6 — SPEAKING -->
+  <h2>Part 6 — Speaking</h2>
+  <p>Answer each question out loud. Aim for at least 1 minute per answer. Use the expressions from the lesson.</p>
+
+  <div class="speak-card">
+    <div class="speak-tag">Question 1 · Work context</div>
+    <div class="speak-q">Do you feel valued in your current role? What does your team or manager do — or not do — that affects how valued you feel? Can you give a specific example?</div>
+    <div class="speak-tip"><b>Use:</b> feel valued · go unnoticed · taken for granted · get credit for</div>
+  </div>
+
+  <div class="speak-card">
+    <div class="speak-tag">Question 2 · Work context</div>
+    <div class="speak-q">Think about the regulatory work that happens behind the scenes at Cimed — the compliance checks, the dossier reviews, the pharmacovigilance reports. Who does this work? Is it acknowledged? What would happen if it stopped?</div>
+    <div class="speak-tip"><b>Use:</b> behind the scenes · overlooked · taken for granted · valuable</div>
+  </div>
+
+  <div class="speak-card">
+    <div class="speak-tag">Question 3 · Academic context</div>
+    <div class="speak-q">In research and academic environments, do you think junior researchers get enough credit for their work? What happens to people who do the background work but are not in the spotlight?</div>
+    <div class="speak-tip"><b>Use:</b> get credit for · in the spotlight · behind the scenes · in acknowledgement of · overlooked</div>
+  </div>
+
+  <div class="speak-card">
+    <div class="speak-tag">Question 4 · Opinion</div>
+    <div class="speak-q">"Small contributions often go unnoticed." Do you agree? Is this fair? What should companies or universities do differently to make people feel valued for their everyday efforts?</div>
+    <div class="speak-tip"><b>Use:</b> go unnoticed · feel valued · taken for granted · acknowledgement</div>
+  </div>
+
+  <div class="speak-card">
+    <div class="speak-tag">Challenge · 2 minutes</div>
+    <div class="speak-q">Compare how recognition works in your current workplace versus what you imagine in an academic research environment. Use at least 6 expressions from the lesson.</div>
+    <div class="speak-tip"><b>All 8 expressions:</b> valued · valuable · go unnoticed · behind the scenes · overlooked · taken for granted · in the spotlight · in acknowledgement of · get credit for</div>
+  </div>
+
+  <!-- WRITING -->
+  <h2>Part 7 — Writing</h2>
+  <p>Choose ONE of the prompts below and write a paragraph of 80–120 words. Use at least 4 expressions from the lesson.</p>
+  <div style="background:#f7f4ef;border:1px solid #e2ddd5;border-radius:8px;padding:14px 18px;margin-bottom:14px;font-size:14px;line-height:1.6">
+    <b>Option A (Work):</b> Describe a time when your work or the work of a colleague went unnoticed or was taken for granted. What happened? How did it feel? What should have been done differently?<br><br>
+    <b>Option B (Academic):</b> Do you think researchers who work behind the scenes — lab technicians, data analysts, junior co-authors — deserve more acknowledgement? Make your argument using examples.
+  </div>
+  <textarea rows="7" placeholder="Write your paragraph here..."></textarea>
+
+  <!-- FOOTER -->
+  <div class="footer-actions no-pdf">
+    <p class="save-note">💾 Your answers are saved automatically in this browser as you type.</p>
+    <div class="pdf-name-row">
+      <label for="studentNameInput" style="font-size:13.5px;color:#555;">Your name (appears on PDF):</label>
+      <input type="text" id="studentNameInput" placeholder="Danielle" value="Danielle">
+    </div>
+    <button class="save-btn" id="saveBtn" onclick="saveAsPDF()">💾 Save as PDF</button>
+  </div>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'workplace_expressions_danielle_v1';
+
+  function getFields(){
+    return Array.from(document.querySelectorAll('#pdfContent input, #pdfContent select, #pdfContent textarea'));
+  }
+  function saveAnswers(){
+    const data = {};
+    getFields().forEach((el,i)=>{
+      if(el.type==='radio'){if(el.checked)data['radio_'+el.name]=el.value;}
+      else{data['f'+i]=el.value;}
+    });
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  }
+  function loadAnswers(){
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return;
+    const data=JSON.parse(raw);
+    getFields().forEach((el,i)=>{
+      if(el.type==='radio'){if(data['radio_'+el.name]===el.value)el.checked=true;}
+      else if(('f'+i) in data){el.value=data['f'+i];}
+    });
+  }
+  function toggle(id){document.getElementById(id).classList.toggle('hidden');}
+  function autoGrow(el){el.style.height='auto';el.style.height=(el.scrollHeight+4)+'px';}
+  document.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>autoGrow(t)));
+
+  const nameInput=document.getElementById('studentNameInput');
+  const nameDisplay=document.getElementById('studentNameDisplay');
+  nameInput.addEventListener('input',()=>{nameDisplay.textContent=nameInput.value.trim()||'___________';});
+
+  document.addEventListener('input',saveAnswers);
+  document.addEventListener('change',saveAnswers);
+  window.addEventListener('load',()=>{
+    loadAnswers();
+    document.querySelectorAll('textarea').forEach(t=>autoGrow(t));
+    nameDisplay.textContent=nameInput.value.trim()||'Danielle';
+  });
+
+  function saveAsPDF(){
+    const btn=document.getElementById('saveBtn');
+    btn.disabled=true;btn.textContent='⏳ Generating PDF...';
+    document.querySelectorAll('.no-pdf').forEach(el=>el.style.visibility='hidden');
+    const el=document.getElementById('pdfContent');
+    const name=nameInput.value.trim()||'danielle';
+    const fileName='workplace_expressions_'+name.replace(/[^a-z0-9]+/gi,'_')+'.pdf';
+    const opt={
+      margin:[10,10,10,10],filename:fileName,
+      image:{type:'jpeg',quality:0.98},
+      html2canvas:{scale:2,useCORS:true},
+      jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+      pagebreak:{mode:['avoid-all','css','legacy']}
+    };
+    html2pdf().set(opt).from(el).save().then(()=>{
+      document.querySelectorAll('.no-pdf').forEach(el=>el.style.visibility='');
+      btn.disabled=false;btn.textContent='💾 Save as PDF';
+    }).catch(()=>{
+      document.querySelectorAll('.no-pdf').forEach(el=>el.style.visibility='');
+      btn.disabled=false;btn.textContent='💾 Save as PDF';
+      alert('Could not generate PDF. Try Ctrl+P / Cmd+P instead.');
+    });
+  }
+</script>
+</body>
+</html>
